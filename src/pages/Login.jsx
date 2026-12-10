@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '').replace(/\/api$/, '')
+const API = (import.meta.env.VITE_API_URL || 'https://sandbox-czro.onrender.com').replace(/\/+$/, '').replace(/\/api$/, '')
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID
 
 function Login({ onLogin }) {
