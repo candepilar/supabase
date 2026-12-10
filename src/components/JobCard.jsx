@@ -1,17 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { apiFetch, registrarContacto } from '../api'
 
-function formatearFecha(fechaISO) {
-  if (!fechaISO) return null
-  const fecha = new Date(fechaISO)
-  if (isNaN(fecha)) return null
-
-  const diffHoras = (Date.now() - fecha.getTime()) / (1000 * 60 * 60)
-  if (diffHoras < 24) return 'Hoy'
-  const diffDias = Math.floor(diffHoras / 24)
-  if (diffDias === 1) return 'Ayer'
-  if (diffDias < 30) return `Hace ${diffDias} días`
-  return fecha.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+// No mostramos la antigüedad de las ofertas.
+function formatearFecha() {
+  return null
 }
 
 const RUBRO_COLORS = {

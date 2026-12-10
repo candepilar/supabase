@@ -315,8 +315,6 @@ function Explorar({ usuario, onRequireAuth }) {
     }
   }
 
-  const haceUnaSemana = Date.now() - 7 * 24 * 36e5
-  const nuevosSemana = empleos.filter(e => new Date(e.fecha_publicacion).getTime() >= haceUnaSemana).length
   const nombre = usuario?.nombre?.split(' ')[0]
   const filtrando = Boolean(texto.trim() || rubroActivo || jornadaActiva || soloSinExperiencia)
 
@@ -332,15 +330,8 @@ function Explorar({ usuario, onRequireAuth }) {
       <Header usuario={usuario} onRequireAuth={onRequireAuth} />
 
       <section className="exp-hero" aria-live="polite">
-        <p className="exp-hero-ctx">{nombre ? `Hola, ${nombre}` : 'Hola'} · Rosario, esta semana</p>
-        {cargando
-          ? <p className="exp-hero-sub">Buscando trabajos…</p>
-          : (
-            <p className="exp-hero-num">
-              <b>{nuevosSemana}</b>
-              <span>trabajos<br />nuevos</span>
-            </p>
-          )}
+        <p className="exp-hero-ctx">{nombre ? `Hola, ${nombre}` : 'Hola'} · Rosario</p>
+        {cargando && <p className="exp-hero-sub">Buscando trabajos…</p>}
       </section>
 
       <div className="exp-ask">
