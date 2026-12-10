@@ -9,11 +9,11 @@ import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 import { API, apiFetch, fetchConReintento } from '../api'
 import { buscar } from '../busqueda'
 
-// Con clave usa el endpoint de CARTO con clave; sin clave, el público (no pide API key).
+// Con clave usa CARTO; sin clave, los tiles de OpenStreetMap (no piden API key).
 const CARTO_KEY = import.meta.env.VITE_CARTO_API_KEY
 const CARTO_TILES = CARTO_KEY
   ? `https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`
-  : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+  : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
