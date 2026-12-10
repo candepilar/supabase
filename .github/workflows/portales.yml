@@ -1,0 +1,30 @@
+# Trae las ofertas de otros portales (Computrabajo, ZonaJobs, Bumeran, Indeed,
+# sitios oficiales) cada 2 días. Render (plan free) no tiene tareas
+# programadas: GitHub le pega al endpoint, que hace el trabajo en segundo plano.
+# Secrets del repo: SENDA_API_URL (https://sandbox-czro.onrender.com) y
+# AVISOS_CLAVE (la misma que en Render).
+name: Ofertas de otros portales
+
+on:
+  schedule:
+    - cron: '0 11 */2 * *'   # 8:00 de Argentina, cada 2 días
+  workflow_dispatch:
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedir la actualización
+        env:
+          SENDA_API_URL: ${{ secrets.SENDA_API_URL }}
+          AVISOS_CLAVE: ${{ secrets.AVISOS_CLAVE }}
+        run: |
+          # Render puede estar dormido: hasta 3 intentos con espera.
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 90 -X POST \
+              -H "X-Senda-Clave: $AVISOS_CLAVE" "$SENDA_API_URL/api/portales/actualizar") || code=000
+            echo "intento $i: HTTP $code"
+            [ "$code" = "202" ] && exit 0
+            sleep 30
+          done
+          exit 1

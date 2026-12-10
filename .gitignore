@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.env
+.venv/
+chat.txt
+WhatsApp Chat -con imagenes/
+WhatsApp Chat - Clasificados Gowther/
+WhatsApp Chat - Clasificados Gowther (3)/
+WhatsApp Chat - Clasificados Gowther (4)/
+WhatsApp Chat - Filtrado/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+
+# Exportaciones de WhatsApp: tienen nombres y telefonos, nunca van al repo
+# (y menos a public/, que se publica tal cual en la web).
+WhatsApp Chat*/
+_chat.txt
